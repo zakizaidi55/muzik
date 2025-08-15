@@ -5,7 +5,7 @@ export function Appbar() {
     const sesstion = useSession();
     return <div>
         <div className="flex justify-between">
-            <div>
+            <div className="text-black">
                 Muzik
             </div>
             <div>
