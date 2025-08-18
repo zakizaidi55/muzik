@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@prisma/client": "^6.14.0",
+    "@radix-ui/react-slot": "^1.2.3",
     "@types/npm": "^7.19.3",
+    "@types/react-toastify": "^4.0.2",
+    "axios": "^1.11.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "install": "^0.13.0",
@@ -20,6 +23,8 @@
     "prisma": "^6.13.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "react-lite-youtube-embed": "^2.5.3",
+    "react-toastify": "^11.0.5",
     "tailwind-merge": "^3.3.1",
     "youtube-search-api": "^2.0.1",
     "zod": "^4.0.17"

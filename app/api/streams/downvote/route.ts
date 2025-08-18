@@ -34,6 +34,13 @@ export async function POST(req:NextRequest) {
                 
             }
         })
+
+        return NextResponse.json({
+            message:"Done"
+        }, {
+            status:200
+        }
+    )
     } catch(e) {
         return NextResponse.json({
             message:"Error while upvoting",

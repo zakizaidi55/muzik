@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import {z} from "zod";
 import {prismaClient} from "../../lib/db"
 import { GetVideoDetails } from "youtube-search-api";
+import { YT_REGEX } from "@/app/lib/utils";
+import { getServerSession } from "next-auth";
 
-const YT_REGEX = /^(?:(?:https?:)?\/\/)?(?:www\.)?(?:m\.)?(?:youtu(?:be)?\.com\/(?:v\/|embed\/|watch(?:\/|\?v=))|youtu\.be\/)((?:\w|-){11})(?:\S+)?$/;
 
 const CreateStreamSchema = z.object({
     creatorId:z.string(),
@@ -23,8 +24,8 @@ export async function POST(req:NextRequest) {
         }
         // url is of yt
         const extractedID = data.url.split("?v=")[1];
-        console.log(extractedID);
-        const res = await GetVideoDetails(extractedID);
+        const res = await GetVideoDetails(extractedID)
+        console.log("res ", res);
         const thumbnails = res.thumbnail.thumbnails;
         thumbnails.sort((a:{width:number},b:{width:number}) => a.width < b.width ? -1: 1)
         const stream = await prismaClient.stream.create({
@@ -40,8 +41,9 @@ export async function POST(req:NextRequest) {
         })
 
         return NextResponse.json({
-            message:"Added stream",
-            id:stream.id,
+            ...stream,
+            hasUpvoted:false,
+            upvotes:0
         })
     } catch(e)  {
         console.error(e)
@@ -54,14 +56,45 @@ export async function POST(req:NextRequest) {
 }
 
 export async function GET(req:NextRequest) {
+    const session = await getServerSession();
+        const user = await prismaClient.user.findFirst({
+            where: {
+                email:session?.user?.email ?? "",
+            }
+        })
     const creatorId = req.nextUrl.searchParams.get("creatorId");
+    if(!creatorId) {
+        return NextResponse.json({
+            message:"Unauthorised"
+        }, {
+            status:403
+        })
+    }
+
     const streams = await prismaClient.stream.findMany({
         where: {
-            UserId: creatorId ?? "",
+            UserId: creatorId ?? ""
+        },include : {
+            _count: {
+                select : {
+                    upvotes:true
+                }
+            },
+            upvotes:{
+                where: {
+                    userId:user?.id,
+                }  
+                
+            }
         }
     })
 
+
     return NextResponse.json({
-        streams
+        streams: streams.map(({_count, ...rest}) => ({
+            ...rest,
+            upvotes:_count.upvotes ,
+            haveUpvoted  : rest.upvotes.length ? true : false
+        }))
     })
 }
