@@ -15,7 +15,7 @@ export async function POST(req:NextRequest) {
         }
     });
     
-    // todo: I need to get rid of this db call
+    
     if(!user) {
         return NextResponse.json({
             message:"unauthenticated"
@@ -42,6 +42,7 @@ export async function POST(req:NextRequest) {
         }
     )
     } catch(e) {
+        console.log('Error while downvote', e)
         return NextResponse.json({
             message:"Error while upvoting",
         }, {

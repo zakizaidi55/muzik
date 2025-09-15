@@ -13,7 +13,6 @@ export function Redirect()  {
             router.push("/dashboard");
         }
         
-    },[session])
+    },[session, router])
     return null;
-    
 }

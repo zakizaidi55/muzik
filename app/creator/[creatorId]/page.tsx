@@ -1,17 +1,11 @@
-import StreamComp from "@/app/components/StreamComp"
+import StreamComp from "@/app/components/StreamComp";
 
+export default async function Page(props: any) {
+  const { creatorId } = props.params as { creatorId: string };
 
-
-export default function({
-    params: {
-        creatorId
-    }
-} : {
-    params : {
-        creatorId:string
-    }
-}) {
-    return <div>
-        <StreamComp creatorId={creatorId}/>
+  return (
+    <div>
+      <StreamComp creatorId={creatorId} playVideo={true} />
     </div>
+  );
 }

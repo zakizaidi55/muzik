@@ -2,7 +2,6 @@
 import { prismaClient } from "@/app/lib/db";
 import NextAuth from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
-import { signIn } from "next-auth/react";
 const handler = NextAuth({
     // I want to use google 
     providers: [
@@ -23,6 +22,7 @@ const handler = NextAuth({
                     }
                 })
             } catch(e) {   
+                console.log("Error while signin", e)
             }
             return true;
         }

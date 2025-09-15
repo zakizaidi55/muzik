@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app/components app/api app/lib --ext .ts,.tsx,.js"
   },
   "dependencies": {
     "@prisma/client": "^6.14.0",
@@ -18,6 +18,7 @@
     "clsx": "^2.1.1",
     "install": "^0.13.0",
     "lucide-react": "^0.539.0",
+    "netlens": "^1.0.4",
     "next": "15.4.6",
     "next-auth": "^4.24.11",
     "prisma": "^6.13.0",
@@ -26,6 +27,7 @@
     "react-lite-youtube-embed": "^2.5.3",
     "react-toastify": "^11.0.5",
     "tailwind-merge": "^3.3.1",
+    "youtube-player": "^5.6.0",
     "youtube-search-api": "^2.0.1",
     "zod": "^4.0.17"
   },

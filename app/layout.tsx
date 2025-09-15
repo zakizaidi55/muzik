@@ -2,8 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Space_Grotesk, DM_Sans } from "next/font/google"
 import "./globals.css"
-import { Provider } from "@prisma/client"
 import { Providers } from "./provider"
+import InitTabWrapper from "./_components/InitTabWrapper"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -33,6 +33,7 @@ export default function RootLayout({
       <body>
         <Providers>
           {children}
+          <InitTabWrapper />
         </Providers>
         </body>
     </html>
