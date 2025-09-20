@@ -178,7 +178,7 @@ export default function StreamComp({creatorId, playVideo=false} : {creatorId:str
                 (<Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white" onClick={() => signIn()}>
                 Sign In
                 </Button>) : 
-                (<Button variant="ghost" className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white" onClick={() => signOut()}>
+                (<Button variant="ghost" className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white" onClick={() => signOut({ callbackUrl: "/" })}>
                 Sign Out
                 </Button>)
             }
