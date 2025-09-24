@@ -1,11 +1,20 @@
 "use client"
 
-import StreamComp from "../components/StreamComp"
+import { useSession } from "next-auth/react";
+import StreamComp from "../components/StreamComp";
 
-const creatorId = "8a94d98c-477b-4127-b34c-fea546f3844e";
-export default function dashboard() {
-    return <div>
-        <StreamComp creatorId = {creatorId} playVideo = {true}/>
+export default function Dashboard() {
+  const { data: session } = useSession();
+
+  if (!session?.user) {
+    return <p className="text-white">Please sign in</p>;
+  }
+
+  const creatorId = session.user.id;
+
+  return (
+    <div>
+      <StreamComp creatorId={creatorId} playVideo={true} />
     </div>
+  );
 }
-
